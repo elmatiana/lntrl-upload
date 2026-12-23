@@ -1,0 +1,117 @@
+---
+import MascotVector from "./MascotVector.astro";
+---
+
+<!--
+  PageTransition.astro
+  Paper Plane Curved Flight Path + 4-Point Star Iris Portal Reveal.
+  1. Dark backdrop has an SVG mask: white rect = opaque #070709, black 4-point star = transparent portal hole!
+  2. Paper plane flies along a smooth S-curve to the exact center (500, 500), drawing a glowing cyan/pink trail.
+  3. On arrival at center, the 4-point celestial star portal expands to reveal the Hero section underneath!
+-->
+<div id="page-transition" aria-hidden="true">
+  <!-- Fullscreen SVG Stage: Masked Backdrop + Glowing Flight Trail + Star Portal Ring + Flying Plane -->
+  <svg
+    class="pt-portal-svg"
+    viewBox="0 0 1000 1000"
+    preserveAspectRatio="xMidYMid slice"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <linearGradient id="pt-trail-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#7ce8ff" stop-opacity="0" />
+        <stop offset="45%" stop-color="#7ce8ff" stop-opacity="0.95" />
+        <stop offset="100%" stop-color="#ff4d8d" stop-opacity="1" />
+      </linearGradient>
+    </defs>
+
+    <!-- 1. Dark Loader Backdrop Cut via evenodd path (zero SVG <mask> offscreen VRAM buffer on mobile) -->
+    <path
+      id="pt-backdrop"
+      d="M -2000 -2000 H 3000 V 3000 H -2000 Z"
+      fill="#070709"
+      fill-rule="evenodd"
+    />
+
+    <!-- 2. Glowing Neon Rim of the Expanding 4-Point Star Portal -->
+    <g id="pt-portal-ring" transform="translate(500, 500) scale(0)" opacity="0">
+      <path
+        d="M 0 -100 Q 18 -18 100 0 Q 18 18 0 100 Q -18 18 -100 0 Q -18 -18 0 -100 Z"
+        fill="none"
+        stroke="#ff4d8d"
+        stroke-width="4"
+        vector-effect="non-scaling-stroke"
+      />
+      <path
+        d="M 0 -86 Q 15 -15 86 0 Q 15 15 0 86 Q -15 15 -86 0 Q -15 -15 0 -86 Z"
+        fill="none"
+        stroke="#7ce8ff"
+        stroke-width="2"
+        vector-effect="non-scaling-stroke"
+      />
+    </g>
+
+    <!-- 3. Curved Flight Ribbon Trail Drawn by the Paper Plane -->
+    <path
+      id="pt-flight-path"
+      d="M 595 470 C 420 595, 220 440, 290 275 C 355 120, 680 185, 500 500"
+      fill="none"
+      stroke="url(#pt-trail-grad)"
+      stroke-width="6"
+      stroke-linecap="round"
+    />
+    <path
+      id="pt-flight-core"
+      d="M 595 470 C 420 595, 220 440, 290 275 C 355 120, 680 185, 500 500"
+      fill="none"
+      stroke="#ffffff"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-dasharray="8 10"
+      opacity="0"
+    />
+
+    <!-- 4. Flying Paper Plane Follower (Nose at 0,0 pointing toward +X so tangent angle aligns 100%) -->
+    <g id="pt-flying-plane" opacity="0">
+      <!-- Left/Top Bright Wing -->
+      <polygon
+        points="0,0 -58,-24 -42,-4"
+        fill="#ffffff"
+        stroke="#181216"
+        stroke-width="3"
+        stroke-linejoin="round"
+      />
+      <!-- Center Fold Shadow -->
+      <polygon
+        points="0,0 -42,-4 -48,12"
+        fill="#7ce8ff"
+        stroke="#181216"
+        stroke-width="3"
+        stroke-linejoin="round"
+      />
+      <!-- Right/Bottom Bright Wing -->
+      <polygon
+        points="0,0 -42,-4 -64,22"
+        fill="#ffeef5"
+        stroke="#ff4d8d"
+        stroke-width="3"
+        stroke-linejoin="round"
+      />
+    </g>
+  </svg>
+
+  <!-- Center Stage: Vector Mascot + Clean Counter + LINATURIAL Bar -->
+  <div class="pt-content">
+    <MascotVector />
+
+    <div class="pt-footer-bar">
+      <div class="pt-brand-bar">
+        <span class="pt-label-text" id="pt-label-text">LINATURIAL</span>
+      </div>
+      <div class="pt-counter-wrap">
+        <span class="pt-counter-num" id="pt-counter-num">00</span>
+        <span class="pt-counter-pct">%</span>
+      </div>
+    </div>
+  </div>
+</div>

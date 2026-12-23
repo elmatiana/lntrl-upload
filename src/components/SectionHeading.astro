@@ -1,0 +1,21 @@
+---
+type Props = {
+  eyebrow: string;
+  title: string;
+  description: string;
+};
+
+const { eyebrow, title, description } = Astro.props;
+---
+
+<div class="section-heading" data-reveal>
+  {eyebrow && (
+    <div class="hud-header">
+      <span class="hud-arrow">{"<<<<<<"}</span>
+      <p class="section-eyebrow">{eyebrow}</p>
+      <span class="hud-arrow">{">>>>>>"}</span>
+    </div>
+  )}
+  <h2 class="scramble-text" data-scramble={title}>{title}</h2>
+  {description && <p class="section-description">{description}</p>}
+</div>

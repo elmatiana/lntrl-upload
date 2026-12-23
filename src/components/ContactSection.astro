@@ -1,0 +1,132 @@
+---
+import type { ProfileData } from "../types/portfolio";
+
+type Props = {
+  availability: string;
+  contacts: ProfileData["contacts"];
+};
+
+const { availability, contacts } = Astro.props;
+
+const copyValueFor = (platform?: string) =>
+  platform === "whatsapp"
+    ? "6285900370695"
+    : platform === "email"
+      ? "aureels@lntrl.dev"
+      : "https://github.com/Aureels";
+---
+
+<div class="letter-stage" data-contact-stage>
+  <p class="letter-stage__desc">{availability}</p>
+
+  <div class="letter-desk">
+    <div class="letter-wrap" data-letter-wrap>
+      <!-- Without JS this form still works: it opens wa.me with the written text -->
+      <form
+        id="letter-form"
+        class="letter-paper"
+        action="https://wa.me/6285900370695"
+        method="get"
+        target="_blank"
+        data-letter-form
+      >
+        <svg class="letter-guides" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M150 0 L0 150 M150 0 L300 150 M150 0 V400" />
+        </svg>
+
+        <div class="letter-paper__top">
+          <div class="letter-dear">
+            <span>DEAR,</span>
+            <strong>lntrl.</strong>
+          </div>
+          <button
+            type="button"
+            class="letter-stamp"
+            data-letter-stamp
+            aria-label="Ganti tujuan pengiriman"
+          >
+            <span class="letter-stamp__label">VIA</span>
+            <span class="letter-stamp__target" data-letter-target>WHATSAPP</span>
+            <span class="letter-stamp__hint">TAP UNTUK GANTI</span>
+          </button>
+        </div>
+
+        <label class="letter-from">
+          <span>From</span>
+          <input
+            type="text"
+            placeholder="nama / panggilanmu"
+            autocomplete="off"
+            maxlength="40"
+            data-letter-name
+          />
+        </label>
+
+        <label class="sr-only" for="letter-message">Tulis suratmu</label>
+        <textarea
+          id="letter-message"
+          name="text"
+          class="letter-body"
+          placeholder="Tulis ide project, ajakan kolaborasi, atau sekadar sapaan..."
+          maxlength="600"
+          data-letter-msg
+        ></textarea>
+      </form>
+
+      <!-- Origami rig: 4 paper facets morph flat sheet → folded paper plane -->
+      <div class="letter-fold" data-letter-fold aria-hidden="true">
+        <svg viewBox="0 0 300 400" preserveAspectRatio="none">
+          <g class="plane-wind" data-plane-wind>
+            <path d="M138 410 L126 470" />
+            <path d="M150 414 L150 492" />
+            <path d="M162 410 L174 470" />
+          </g>
+          <polygon data-facet="bodyL" points="150 0 0 150 0 400 150 400" fill="#fbf9f4" />
+          <polygon data-facet="bodyR" points="150 0 300 150 300 400 150 400" fill="#f7f3ec" />
+          <polygon data-facet="flapL" points="150 0 0 0 0 150 0 150" fill="#fbf9f4" />
+          <polygon data-facet="flapR" points="150 0 300 0 300 150 300 150" fill="#f7f3ec" />
+          <line data-crease x1="150" y1="0" x2="150" y2="392" />
+          <g class="letter-ink" data-ink></g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="letter-actions">
+      <button type="submit" form="letter-form" class="letter-launch-btn hud-cut" data-letter-launch data-magnetic>
+        <span>KIRIM</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 2 11 13" />
+          <path d="m22 2-7 20-4-9-9-4 20-7z" />
+        </svg>
+      </button>
+      <p class="letter-status" data-letter-status aria-live="polite"></p>
+    </div>
+  </div>
+
+  <ul class="letter-links" aria-label="Kontak langsung">
+    {contacts.map((contact, idx) => {
+      const isExternal = contact.href.startsWith("http");
+      return (
+        <li class="letter-link" data-contact-card={idx}>
+          <a
+            href={contact.href}
+            target={isExternal ? "_blank" : undefined}
+            rel={isExternal ? "noopener noreferrer" : undefined}
+          >
+            {contact.label}
+            <strong>{contact.handle ?? contact.label}</strong>
+            <em aria-hidden="true">↗</em>
+          </a>
+          <button
+            type="button"
+            class="letter-copy-btn"
+            data-copy-value={copyValueFor(contact.platform)}
+            aria-label={`Copy ${contact.label}`}
+          >
+            COPY
+          </button>
+        </li>
+      );
+    })}
+  </ul>
+</div>

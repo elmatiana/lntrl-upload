@@ -1,0 +1,351 @@
+---
+import HeroNekoRig from "./HeroNekoRig.astro";
+
+type Props = {
+  name: string;
+  title: string;
+  intro: string;
+  categoryCount: number;
+  skillCount: number;
+  githubHandle?: string;
+  githubUrl?: string;
+  githubRepos?: number;
+};
+
+const {
+  name,
+  title,
+  categoryCount,
+  skillCount,
+  githubHandle = "@Aureels",
+  githubUrl = "https://github.com/Aureels",
+  githubRepos = 8,
+} = Astro.props;
+
+const fmtNum = (n: number) => (n < 10 ? `0${n}` : String(n));
+---
+
+<div class="hero-id-stage" data-hero-card>
+  <HeroNekoRig />
+  <span class="hero-id-stage__plate" aria-hidden="true"></span>
+  <span class="gate-mark gate-mark--tl" aria-hidden="true"></span>
+  <span class="gate-mark gate-mark--tr" aria-hidden="true"></span>
+  <span class="gate-mark gate-mark--bl" aria-hidden="true"></span>
+  <span class="gate-mark gate-mark--br" aria-hidden="true"></span>
+
+  <div class="editorial-card hero-id-card" data-hero-tilt>
+    <!-- Main Identity Row: Prominent Interactive Aemeath PFP + Name/Role -->
+    <div class="hero-id-head">
+      <button
+        type="button"
+        class="hero-avatar"
+        data-avatar-stage
+        aria-label="Ganti aksesoris Aemeath"
+      >
+        <span class="hero-avatar__plate" aria-hidden="true"></span>
+
+        <span class="hero-avatar__frame">
+          <img
+            class="hero-avatar__img"
+            src="/avatar-aemeath.webp"
+            width="400"
+            height="400"
+            alt="Aemeath GitHub avatar milik Aureels"
+            loading="eager"
+            decoding="async"
+            draggable="false"
+          />
+
+          <!-- Layered SVG Accessories calibrated to 400x400 Aemeath PFP -->
+          <svg
+            class="hero-avatar__svg"
+            data-avatar-svg
+            viewBox="0 0 400 400"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <!-- 1. PIXEL SHADES (Deal With It) -->
+            <g class="avatar-acc is-active" data-acc-id="shades" data-acc-name="PIXEL SHADES">
+              <g class="avatar-acc__inner">
+                <!-- Bridge & temples -->
+                <rect x="78" y="182" width="244" height="10" fill="#09090d" />
+                <rect x="92" y="186" width="96" height="40" fill="#09090d" stroke="#ffffff" stroke-width="3" />
+                <rect x="212" y="184" width="96" height="40" fill="#09090d" stroke="#ffffff" stroke-width="3" />
+                <!-- Stepped pixel bottom -->
+                <rect x="104" y="226" width="72" height="8" fill="#09090d" />
+                <rect x="224" y="224" width="72" height="8" fill="#09090d" />
+                <!-- Pixel white glints -->
+                <rect x="104" y="194" width="14" height="8" fill="#ffffff" />
+                <rect x="118" y="202" width="14" height="8" fill="#ffffff" />
+                <rect x="132" y="210" width="14" height="8" fill="#ff4d8d" />
+                <rect x="224" y="192" width="14" height="8" fill="#ffffff" />
+                <rect x="238" y="200" width="14" height="8" fill="#ffffff" />
+                <rect x="252" y="208" width="14" height="8" fill="#ff4d8d" />
+              </g>
+            </g>
+
+            <!-- 2. ROMCOM HEART GLASSES -->
+            <g class="avatar-acc" data-acc-id="hearts" data-acc-name="HEART GLASSES">
+              <g class="avatar-acc__inner">
+                <path d="M 182 198 Q 200 186 218 198" stroke="#ffd166" stroke-width="5" stroke-linecap="round" />
+                <path
+                  d="M 142 232 C 142 232 94 206 94 178 C 94 160 112 150 128 160 C 136 165 142 174 142 174 C 142 174 148 165 156 160 C 172 150 190 160 190 178 C 190 206 142 232 142 232 Z"
+                  fill="rgba(255, 77, 141, 0.48)"
+                  stroke="#ff4d8d"
+                  stroke-width="5"
+                />
+                <path
+                  d="M 256 230 C 256 230 208 204 208 176 C 208 158 226 148 242 158 C 250 163 256 172 256 172 C 256 172 262 163 270 158 C 286 148 304 158 304 176 C 304 204 256 230 256 230 Z"
+                  fill="rgba(255, 77, 141, 0.48)"
+                  stroke="#ff4d8d"
+                  stroke-width="5"
+                />
+                <path d="M 110 174 Q 118 164 130 168" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+                <path d="M 224 172 Q 232 162 244 166" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <!-- 3. MANGA WITCH HAT -->
+            <g class="avatar-acc" data-acc-id="witch" data-acc-name="WITCH HAT">
+              <g class="avatar-acc__inner">
+                <ellipse cx="204" cy="78" rx="142" ry="26" transform="rotate(-6 204 78)" fill="#14111f" stroke="#ffffff" stroke-width="4" />
+                <path
+                  d="M 118 76 L 182 -26 L 248 -8 L 218 24 L 292 66 Z"
+                  fill="#1c162e"
+                  stroke="#ffffff"
+                  stroke-width="4"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M 122 64 Q 204 82 286 58 L 292 72 Q 204 94 116 78 Z"
+                  fill="#ff4d8d"
+                />
+                <rect x="190" y="56" width="26" height="22" rx="3" transform="rotate(-5 203 67)" fill="#ffd166" stroke="#09090d" stroke-width="3" />
+                <circle cx="252" cy="-4" r="6" fill="#ffd166" />
+              </g>
+            </g>
+
+            <!-- 4. NEKO EARS & WHISKERS -->
+            <g class="avatar-acc" data-acc-id="neko" data-acc-name="NEKO MODE">
+              <g class="avatar-acc__inner">
+                <!-- Left cat ear -->
+                <path d="M 74 112 L 54 22 L 146 66 Z" fill="#14141c" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" />
+                <path d="M 80 96 L 68 42 L 128 70 Z" fill="#ff4d8d" />
+                <!-- Right cat ear -->
+                <path d="M 262 64 L 348 18 L 328 110 Z" fill="#14141c" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" />
+                <path d="M 276 68 L 332 38 L 318 94 Z" fill="#ff4d8d" />
+                <!-- Cute cheek whiskers -->
+                <path d="M 52 224 L 98 230 M 48 242 L 96 242 M 56 260 L 100 254" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+                <path d="M 348 220 L 302 228 M 352 238 L 304 240 M 344 256 L 300 252" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <!-- 5. MAID FRILL HEADBAND -->
+            <g class="avatar-acc" data-acc-id="maid" data-acc-name="MAID HEADBAND">
+              <g class="avatar-acc__inner">
+                <path
+                  d="M 78 106 Q 200 18 322 106 Q 302 74 200 66 Q 98 74 78 106 Z"
+                  fill="#ffffff"
+                  stroke="#09090d"
+                  stroke-width="4"
+                />
+                <path
+                  d="M 76 102 Q 96 78 118 90 Q 140 66 164 78 Q 200 54 236 78 Q 260 66 282 90 Q 304 78 324 102"
+                  stroke="#ff4d8d"
+                  stroke-width="4"
+                  fill="none"
+                />
+                <!-- Side ribbons -->
+                <path d="M 62 98 L 92 88 L 84 120 Z" fill="#ff4d8d" stroke="#09090d" stroke-width="3" />
+                <path d="M 338 98 L 308 88 L 316 120 Z" fill="#ff4d8d" stroke="#09090d" stroke-width="3" />
+              </g>
+            </g>
+
+            <!-- 6. CYBER GAMER HEADSET -->
+            <g class="avatar-acc" data-acc-id="cyber" data-acc-name="CYBER HEADSET">
+              <g class="avatar-acc__inner">
+                <path d="M 54 200 A 150 156 0 0 1 346 200" stroke="#12121a" stroke-width="18" stroke-linecap="round" />
+                <path d="M 60 190 A 144 148 0 0 1 340 190" stroke="#7ce8ff" stroke-width="5" stroke-linecap="round" />
+                <rect x="28" y="156" width="42" height="92" rx="18" fill="#12121a" stroke="#ff4d8d" stroke-width="4" />
+                <rect x="330" y="156" width="42" height="92" rx="18" fill="#12121a" stroke="#ff4d8d" stroke-width="4" />
+                <circle cx="49" cy="202" r="9" fill="#7ce8ff" />
+                <circle cx="351" cy="202" r="9" fill="#7ce8ff" />
+                <!-- Mic boom -->
+                <path d="M 56 238 Q 92 288 164 276" stroke="#12121a" stroke-width="8" stroke-linecap="round" />
+                <path d="M 56 238 Q 92 288 164 276" stroke="#7ce8ff" stroke-width="3" stroke-linecap="round" />
+                <rect x="156" y="266" width="22" height="14" rx="7" fill="#ff4d8d" stroke="#ffffff" stroke-width="2" />
+              </g>
+            </g>
+
+            <!-- 7. ROYAL CROWN -->
+            <g class="avatar-acc" data-acc-id="crown" data-acc-name="ROYAL CROWN">
+              <g class="avatar-acc__inner" transform="rotate(-7 210 52)">
+                <path
+                  d="M 122 82 L 108 16 L 166 52 L 208 4 L 250 52 L 308 16 L 294 82 Z"
+                  fill="#ffd166"
+                  stroke="#09090d"
+                  stroke-width="5"
+                  stroke-linejoin="round"
+                />
+                <rect x="120" y="76" width="176" height="16" rx="4" fill="#ff4d8d" stroke="#09090d" stroke-width="4" />
+                <circle cx="166" cy="60" r="7" fill="#7ce8ff" stroke="#09090d" stroke-width="2.5" />
+                <circle cx="208" cy="48" r="9" fill="#ff4d8d" stroke="#09090d" stroke-width="2.5" />
+                <circle cx="250" cy="60" r="7" fill="#7ce8ff" stroke="#09090d" stroke-width="2.5" />
+              </g>
+            </g>
+
+            <!-- 8. JANGAN PEGANG PIPI!! (Manga Anger Vein + Blush + Speech Bubble) -->
+            <g class="avatar-acc" data-acc-id="pout" data-acc-name="JANGAN PEGANG PIPI!!">
+              <g class="avatar-acc__inner">
+                <!-- Manga anger vein mark -->
+                <g transform="translate(308, 92)">
+                  <path
+                    d="M -18 -6 Q -6 -6 -6 -18 M 6 -18 Q 6 -6 18 -6 M 18 6 Q 6 6 6 18 M -6 18 Q -6 6 -18 6"
+                    stroke="#ff2e63"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                    fill="none"
+                  />
+                </g>
+                <!-- Extra anime blush slashes over squished cheeks -->
+                <g stroke="#ff4d8d" stroke-width="3.5" stroke-linecap="round">
+                  <line x1="112" y1="226" x2="120" y2="242" />
+                  <line x1="126" y1="228" x2="134" y2="244" />
+                  <line x1="140" y1="230" x2="148" y2="246" />
+                  <line x1="248" y1="226" x2="256" y2="242" />
+                  <line x1="262" y1="224" x2="270" y2="240" />
+                  <line x1="276" y1="222" x2="284" y2="238" />
+                </g>
+                <!-- Speech bubble: "jangan pegang pipi!!" -->
+                <g transform="translate(18, 12)">
+                  <path
+                    d="M 8 8 H 244 V 58 H 96 L 78 80 L 72 58 H 8 Z"
+                    fill="#ffffff"
+                    stroke="#09090d"
+                    stroke-width="4"
+                    stroke-linejoin="round"
+                  />
+                  <rect x="12" y="12" width="228" height="6" fill="#ff4d8d" />
+                  <text
+                    x="126"
+                    y="43"
+                    text-anchor="middle"
+                    fill="#09090d"
+                    font-family="JetBrains Mono, monospace"
+                    font-weight="800"
+                    font-size="16"
+                  >jangan pegang pipi!!</text>
+                </g>
+              </g>
+            </g>
+
+            <!-- OVERDRIVE EASTER EGG (12x Rapid Tap) -->
+            <g class="avatar-overdrive" data-avatar-overdrive>
+              <!-- Dizzy spiral eyes -->
+              <g transform="translate(145, 200)">
+                <circle r="28" fill="#09090d" stroke="#ff4d8d" stroke-width="4" />
+                <path
+                  d="M 0 0 Q 8 -8 12 0 Q 14 12 0 14 Q -16 14 -16 -2 Q -16 -20 4 -20 Q 22 -20 22 4"
+                  stroke="#ffffff"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+              </g>
+              <g transform="translate(255, 198)">
+                <circle r="28" fill="#09090d" stroke="#ff4d8d" stroke-width="4" />
+                <path
+                  d="M 0 0 Q 8 -8 12 0 Q 14 12 0 14 Q -16 14 -16 -2 Q -16 -20 4 -20 Q 22 -20 22 4"
+                  stroke="#ffffff"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+              </g>
+              <!-- Shout banner -->
+              <g transform="translate(20, 310)">
+                <rect x="0" y="0" width="360" height="64" fill="#ff4d8d" stroke="#ffffff" stroke-width="4" />
+                <text
+                  x="180"
+                  y="40"
+                  text-anchor="middle"
+                  fill="#000000"
+                  font-family="Anton, sans-serif"
+                  font-size="28"
+                  letter-spacing="1"
+                >KYAAA~!! JANGAN DI-SPAM!!</text>
+              </g>
+            </g>
+
+            <!-- Burst Particles Container -->
+            <g data-avatar-burst></g>
+          </svg>
+        </span>
+      </button>
+
+      <div class="hero-id-meta">
+        <div class="hero-id-meta__top">
+          <a
+            class="hero-id-meta__handle"
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {githubHandle} ↗
+          </a>
+        </div>
+
+        <h2 class="hero-id-meta__name">{name}</h2>
+        <p class="panel-role hero-id-meta__role">{title}</p>
+
+        <ul class="hero-id-meta__pills" aria-label="Fakta singkat">
+          <li>Kebumen, Jateng</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Manga Dialogue Bio Box ("... siap ku tampung!") -->
+    <div class="hero-dialogue">
+      <div class="hero-dialogue__head">
+        <span class="hero-dialogue__speaker">INTRO</span>
+        <a class="hero-dialogue__cta" href="#contact" data-magnetic>
+          <span>Rekomendasiin Manga</span>
+          <em aria-hidden="true">↘</em>
+        </a>
+      </div>
+
+      <div class="liquid-reveal-container hero-dialogue__box" data-liquid-reveal>
+        <p class="hero-summary">
+          Hai, saya <strong>linaturial</strong>, seorang developer fullstack junior yang masih belajar, saya berumur 16 tahun dan jika ingin merekomendasikan <mark class="hero-highlight">manga romcom</mark> silahkan pergi ke kontak, <mark class="hero-highlight hero-highlight--solid">siap ku tampung!</mark>
+        </p>
+        <canvas class="liquid-reveal-canvas" aria-hidden="true"></canvas>
+        <div class="liquid-reveal-surface" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- Brutalist 3-Column Spec Strip -->
+    <div class="editorial-stats hero-id-stats">
+      <div class="editorial-stat-item">
+        <span class="editorial-stat-num" data-stat-val={categoryCount}>
+          {fmtNum(categoryCount)}
+        </span>
+        <span class="editorial-stat-label">Categories</span>
+      </div>
+      <div class="editorial-stat-divider"></div>
+      <div class="editorial-stat-item">
+        <span class="editorial-stat-num" data-stat-val={skillCount}>
+          {fmtNum(skillCount)}
+        </span>
+        <span class="editorial-stat-label">Total Tools</span>
+      </div>
+      <div class="editorial-stat-divider"></div>
+      <div class="editorial-stat-item">
+        <span class="editorial-stat-num" data-stat-val={githubRepos}>
+          {fmtNum(githubRepos)}
+        </span>
+        <span class="editorial-stat-label">GitHub Repos</span>
+      </div>
+    </div>
+  </div>
+</div>

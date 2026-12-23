@@ -1,0 +1,178 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: initial;
+  background: var(--color-black);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-black);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  overflow-x: clip;
+  text-transform: none;
+}
+
+main {
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  margin: 0;
+  font-weight: normal;
+}
+
+h1 {
+  font-size: clamp(4.5rem, 18vw, 15rem);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(3rem, 10vw, 7rem);
+  line-height: 0.9;
+}
+
+h3 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1;
+}
+
+/* ── Progressive Enhancement & Reduced Motion Safety ── */
+/* Hidden states ONLY apply when .js is active AND .no-motion is absent */
+.js:not(.no-motion) [data-reveal] {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+.js:not(.no-motion) [data-clip-reveal] {
+  clip-path: inset(0 100% 0 0);
+}
+
+.no-js #page-transition,
+.no-motion #page-transition {
+  display: none !important;
+}
+
+.no-js [data-reveal],
+.no-motion [data-reveal],
+.no-js .char,
+.no-motion .char {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.no-js [data-clip-reveal],
+.no-motion [data-clip-reveal] {
+  clip-path: none !important;
+}
+
+.no-js .liquid-reveal-canvas,
+.no-motion .liquid-reveal-canvas {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  #page-transition,
+  .liquid-reveal-canvas {
+    display: none !important;
+  }
+}
+
+/* ── Keyframes ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50%       { transform: translateY(-10px) rotate(2deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glitch:hover {
+  animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite;
+}
+
+.scramble-text {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-cut {
+  clip-path: polygon(
+    0% 15px, 15px 0%,
+    calc(100% - 15px) 0%, 100% 15px,
+    100% calc(100% - 15px), calc(100% - 15px) 100%,
+    15px 100%, 0% calc(100% - 15px)
+  );
+}
+
+/* ── Skip Link ── */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 10005;
+  padding: 1rem;
+  background: var(--color-neon);
+  color: #000;
+  font-size: 1rem;
+  font-weight: bold;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  transition: top 0.3s;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ── Layout Containers ── */
+.site-footer,
+.hero-shell,
+.content-section {
+  width: var(--content-width);
+  margin-inline: auto;
+}

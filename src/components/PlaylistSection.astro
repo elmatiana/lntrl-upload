@@ -1,0 +1,214 @@
+---
+import type { PlaylistData } from "../types/portfolio";
+
+type Props = {
+  playlist: PlaylistData;
+};
+
+const { playlist } = Astro.props;
+const tracks = playlist.tracks ?? [
+  {
+    title: playlist.title,
+    artist: playlist.artist ?? "Cult Member",
+    duration: 160,
+    cover: "/covers/61iJknbAXSuBflDz3vSQ0b.webp",
+    embedId: playlist.embedId,
+    lyrics: [{ time: 0, text: "♪" }],
+  },
+];
+
+const initialTrack = tracks[0];
+const formatTime = (sec = 0) => {
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s < 10 ? `0${s}` : s}`;
+};
+---
+
+<div class="section-playlist" data-playlist>
+  <div class="vinyl-stage hud-cut" data-vinyl-stage>
+    <!-- Top Section: Left Turntable Deck + Right Synced Karaoke Lyrics Stage -->
+    <div class="vinyl-stage__main">
+      <!-- LEFT: Interactive Cyber-Vinyl Turntable Deck -->
+      <div class="turntable-col">
+        <div class="turntable-platter-wrap">
+          <!-- Rotating Vinyl Disc with Grooves & Official Cover Art -->
+          <div class="vinyl-disc" data-vinyl-disc>
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-sheen"></div>
+            <div class="vinyl-label">
+              <img
+                src={initialTrack.cover}
+                alt={initialTrack.title}
+                width="160"
+                height="160"
+                class="vinyl-cover-img"
+                data-vinyl-cover
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="vinyl-spindle"></span>
+            </div>
+          </div>
+
+          <!-- Mechanical Vector Tonearm that swings onto the record when playing -->
+          <svg
+            class="vinyl-tonearm"
+            data-vinyl-tonearm
+            viewBox="0 0 120 220"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <!-- Pivot Base -->
+            <circle cx="88" cy="34" r="24" fill="#111116" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+            <circle cx="88" cy="34" r="12" fill="#ff4d8d" />
+            <!-- Counterweight -->
+            <rect x="78" y="6" width="20" height="14" rx="3" fill="#e4e4e7" />
+            <!-- S-Shaped Arm Tube -->
+            <path
+              d="M 88 34 L 82 115 Q 80 145 56 175 L 42 192"
+              stroke="#ffffff"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <!-- Pink Stylus Cartridge Head -->
+            <polygon points="34,186 50,194 40,208 26,200" fill="#ff4d8d" stroke="#ffffff" stroke-width="1.5" />
+          </svg>
+        </div>
+
+        <!-- Track Info + Custom Audio Scrubber + Play/Pause Controls -->
+        <div class="turntable-controls">
+          <div class="turntable-meta">
+            <div class="turntable-badge-row">
+              <span class="turntable-idx" data-playlist-active-idx>01</span>
+              <div class="eq-bars" data-eq-bars aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="turntable-state-text" data-turntable-state>PAUSED // READY</span>
+            </div>
+            <h3 class="turntable-title" data-playlist-active-title>{initialTrack.title}</h3>
+            <p class="turntable-artist" data-playlist-active-artist>{initialTrack.artist}</p>
+          </div>
+
+          <!-- Interactive Progress Bar -->
+          <div class="turntable-scrubber">
+            <input
+              type="range"
+              min="0"
+              max={initialTrack.duration ?? 160}
+              value="0"
+              step="0.1"
+              class="turntable-range"
+              data-audio-seek
+              aria-label="Seek audio timeline"
+            />
+            <div class="turntable-time-row">
+              <span data-audio-current>0:00</span>
+              <span data-audio-duration>{formatTime(initialTrack.duration ?? 160)}</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons: Play/Pause, Next, Spotify Fallback -->
+          <div class="turntable-actions">
+            <button
+              type="button"
+              class="turntable-play-btn hud-cut"
+              data-audio-toggle
+              data-magnetic
+              aria-label="Play or pause track"
+            >
+              <span data-play-icon>▶ PLAY</span>
+            </button>
+            <button
+              type="button"
+              class="turntable-next-btn hud-cut"
+              data-audio-next
+              data-magnetic
+              aria-label="Next track"
+            >
+              NEXT ⏭
+            </button>
+            <a
+              href={`https://open.spotify.com/track/${initialTrack.embedId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="turntable-spotify-link"
+              data-spotify-link
+            >
+              SPOTIFY ↗
+            </a>
+          </div>
+
+          <!-- Native HTML5 Audio Element powered by Golang SpotubeDL Stream Endpoint -->
+          <audio
+            preload="none"
+            data-audio-player
+            src={`/api/stream/${initialTrack.embedId}`}
+          ></audio>
+        </div>
+      </div>
+
+      <!-- RIGHT: Live Synced Karaoke Lyrics Stage -->
+      <div class="lyrics-stage-col">
+        <div class="lyrics-stage-header">
+          <span class="lyrics-stage-title">LIVE SYNCED LYRICS</span>
+          <span class="lyrics-stage-hint">CLICK ANY LINE TO SEEK</span>
+        </div>
+
+        <div class="lyrics-viewport" data-lyrics-viewport>
+          <div class="lyrics-scroll-track" data-lyrics-track>
+            {(initialTrack.lyrics ?? []).map((line, i) => (
+              <button
+                type="button"
+                class={`lyric-line ${i === 0 ? "is-active" : ""}`}
+                data-lyric-line
+                data-lyric-time={line.time}
+              >
+                {line.text}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Section: 4-Track Sleeve Selector Dock -->
+    <div class="playlist-dock" role="list" aria-label="Select track">
+      {tracks.map((track, idx) => {
+        const num = idx + 1 < 10 ? `0${idx + 1}` : String(idx + 1);
+        const isFirst = idx === 0;
+        return (
+          <button
+            type="button"
+            class={`playlist-dock-item ${isFirst ? "is-active" : ""}`}
+            data-track-btn
+            data-track-idx={num}
+            data-track-id={track.embedId}
+            data-track-title={track.title}
+            data-track-artist={track.artist}
+            data-track-cover={track.cover}
+            data-track-duration={track.duration ?? 160}
+            data-track-lyrics={JSON.stringify(track.lyrics ?? [])}
+            aria-pressed={isFirst ? "true" : "false"}
+          >
+            <img
+              src={track.cover}
+              alt=""
+              width="52"
+              height="52"
+              class="playlist-dock-item__cover"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="playlist-dock-item__info">
+              <span class="playlist-dock-item__num">{num} · {formatTime(track.duration ?? 160)}</span>
+              <span class="playlist-dock-item__title">{track.title}</span>
+              <span class="playlist-dock-item__artist">{track.artist}</span>
+            </div>
+          </button>
+        );
+      })}
+    </div>
+  </div>
+</div>

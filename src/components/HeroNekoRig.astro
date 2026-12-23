@@ -1,0 +1,263 @@
+---
+// Pure SVG + GSAP Manga Noir Neko Rig (Black, White, Neon Pink)
+// Perched on top of the Hero Identity Card and bridging the gap beside WELCOME
+---
+
+<button
+  type="button"
+  class="hero-neko"
+  data-hero-neko
+  aria-label="Elus kucing hitam Aemeath"
+>
+  <svg
+    class="hero-neko__svg"
+    viewBox="0 0 320 230"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <!-- Ambient floating manga sparkles & paw-print trail bridging toward WELCOME -->
+    <g class="neko-sparkles" data-neko-sparkles>
+      <!-- Dashed curved manga trail from WELCOME toward the cat -->
+      <path
+        d="M -28 156 Q 12 108 64 128"
+        stroke="rgba(255, 77, 141, 0.45)"
+        stroke-width="2"
+        stroke-dasharray="5 6"
+        stroke-linecap="round"
+        fill="none"
+      />
+      <!-- Mini floating neko paw print 1 -->
+      <g transform="translate(-14, 134) rotate(-22) scale(0.85)" fill="#ff4d8d" opacity="0.85">
+        <ellipse cx="0" cy="4" rx="5.5" ry="4.2" />
+        <circle cx="-5.5" cy="-3" r="2.2" />
+        <circle cx="0" cy="-5" r="2.2" />
+        <circle cx="5.5" cy="-3" r="2.2" />
+      </g>
+      <!-- Mini floating neko paw print 2 -->
+      <g transform="translate(18, 96) rotate(-12) scale(0.75)" fill="#ffffff" opacity="0.75">
+        <ellipse cx="0" cy="4" rx="5.5" ry="4.2" />
+        <circle cx="-5.5" cy="-3" r="2.2" />
+        <circle cx="0" cy="-5" r="2.2" />
+        <circle cx="5.5" cy="-3" r="2.2" />
+      </g>
+      <path
+        class="neko-sparkle neko-sparkle--1"
+        d="M 48 64 L 52 76 L 64 80 L 52 84 L 48 96 L 44 84 L 32 80 L 44 76 Z"
+        fill="#ff4d8d"
+      />
+      <path
+        class="neko-sparkle neko-sparkle--2"
+        d="M 96 34 L 99 42 L 107 45 L 99 48 L 96 56 L 93 48 L 85 45 L 93 42 Z"
+        fill="#ffffff"
+      />
+      <circle cx="72" cy="112" r="3" fill="#ff4d8d" />
+      <circle cx="118" cy="64" r="2.5" fill="#ffffff" />
+    </g>
+
+    <!-- 1. Long S-Curved Tail sweeping left toward WELCOME -->
+    <g class="neko-tail" data-neko-tail>
+      <path
+        d="M 164 182 C 118 190, 86 154, 62 126 C 42 102, 22 114, 28 138 C 34 158, 62 156, 80 168 C 102 182, 128 196, 162 194 Z"
+        fill="#0b0b10"
+        stroke="#ffffff"
+        stroke-width="2.6"
+        stroke-linejoin="round"
+      />
+      <!-- Neon pink tail ring accent near tip -->
+      <path
+        d="M 38 118 C 44 114, 52 118, 55 125"
+        stroke="#ff4d8d"
+        stroke-width="4.5"
+        stroke-linecap="round"
+      />
+    </g>
+
+    <!-- 2. Seated Cat Torso / Body -->
+    <g class="neko-body" data-neko-body>
+      <!-- Main seated back & haunches -->
+      <path
+        d="M 154 196 C 148 164, 158 132, 176 122 L 234 122 C 250 132, 258 164, 252 196 Z"
+        fill="#0b0b10"
+        stroke="#ffffff"
+        stroke-width="2.6"
+        stroke-linejoin="round"
+      />
+      <!-- Fluffy white chest tuft -->
+      <path
+        d="M 188 134 L 196 150 L 205 142 L 214 150 L 222 134 Z"
+        fill="#ffffff"
+      />
+      <!-- Neon pink collar + bell -->
+      <path
+        d="M 173 127 Q 205 139 237 127"
+        stroke="#ff4d8d"
+        stroke-width="6.5"
+        stroke-linecap="round"
+      />
+      <circle
+        class="neko-bell"
+        cx="205"
+        cy="136"
+        r="6.5"
+        fill="#ffffff"
+        stroke="#0b0b10"
+        stroke-width="2.2"
+      />
+      <circle cx="205" cy="136" r="2.2" fill="#ff4d8d" />
+    </g>
+
+    <!-- 3. Head, Ears & Expressive Eyes -->
+    <g class="neko-head" data-neko-head>
+      <!-- Left Ear -->
+      <g class="neko-ear-l" data-neko-ear-l>
+        <path
+          d="M 156 88 L 144 36 L 192 66 Z"
+          fill="#0b0b10"
+          stroke="#ffffff"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+        />
+        <path d="M 161 82 L 153 48 L 184 68 Z" fill="#ff4d8d" />
+        <path d="M 158 80 L 176 74" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+      </g>
+
+      <!-- Right Ear -->
+      <g class="neko-ear-r" data-neko-ear-r>
+        <path
+          d="M 218 66 L 266 36 L 254 88 Z"
+          fill="#0b0b10"
+          stroke="#ffffff"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+        />
+        <path d="M 226 68 L 257 48 L 249 82 Z" fill="#ff4d8d" />
+        <path d="M 252 80 L 234 74" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+      </g>
+
+      <!-- Head Contour + Top Ahoge Tuft -->
+      <path
+        d="M 152 96 C 152 68, 174 58, 205 58 C 236 58, 258 68, 258 96 C 262 116, 246 130, 205 130 C 164 130, 148 116, 152 96 Z"
+        fill="#0b0b10"
+        stroke="#ffffff"
+        stroke-width="2.6"
+        stroke-linejoin="round"
+      />
+      <!-- Cute forehead white diamond star -->
+      <path
+        d="M 205 67 L 208 75 L 215 78 L 208 81 L 205 89 L 202 81 L 195 78 L 202 75 Z"
+        fill="#ffffff"
+      />
+
+      <!-- Cheek blush ovals -->
+      <ellipse cx="166" cy="112" rx="7" ry="3.8" fill="#ff4d8d" opacity="0.7" />
+      <ellipse cx="244" cy="112" rx="7" ry="3.8" fill="#ff4d8d" opacity="0.7" />
+
+      <!-- Open Eyes + Cursor-Tracking Pupils -->
+      <g class="neko-eyes-open" data-neko-eyes-open>
+        <!-- Left eye socket -->
+        <ellipse cx="181" cy="100" rx="12.5" ry="13.5" fill="#ffffff" />
+        <ellipse cx="181" cy="100" rx="10.5" ry="11.5" fill="#ff4d8d" />
+        <!-- Right eye socket -->
+        <ellipse cx="229" cy="100" rx="12.5" ry="13.5" fill="#ffffff" />
+        <ellipse cx="229" cy="100" rx="10.5" ry="11.5" fill="#ff4d8d" />
+
+        <!-- Tracking Pupils + Glints -->
+        <g class="neko-pupils" data-neko-pupils>
+          <ellipse cx="181" cy="100" rx="4.2" ry="9.2" fill="#0b0b10" />
+          <circle cx="177" cy="95" r="3" fill="#ffffff" />
+          <circle cx="184" cy="104" r="1.6" fill="#ffffff" />
+
+          <ellipse cx="229" cy="100" rx="4.2" ry="9.2" fill="#0b0b10" />
+          <circle cx="225" cy="95" r="3" fill="#ffffff" />
+          <circle cx="232" cy="104" r="1.6" fill="#ffffff" />
+        </g>
+      </g>
+
+      <!-- Happy Closed Eye Arcs (shown on click / blink) -->
+      <g class="neko-eyes-happy" data-neko-eyes-happy style="opacity: 0">
+        <path
+          d="M 169 102 Q 181 88 193 102"
+          stroke="#ff4d8d"
+          stroke-width="3.6"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 217 102 Q 229 88 241 102"
+          stroke="#ff4d8d"
+          stroke-width="3.6"
+          stroke-linecap="round"
+        />
+      </g>
+
+      <!-- Pink nose + ":3" cat mouth -->
+      <polygon points="202,107 208,107 205,111" fill="#ff4d8d" />
+      <path
+        d="M 197 114 Q 201 119 205 114 Q 209 119 213 114"
+        stroke="#ffffff"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        fill="none"
+      />
+
+      <!-- Crisp White Whiskers -->
+      <g stroke="#ffffff" stroke-width="2" stroke-linecap="round">
+        <line x1="134" y1="100" x2="156" y2="104" />
+        <line x1="132" y1="110" x2="155" y2="110" />
+        <line x1="276" y1="100" x2="254" y2="104" />
+        <line x1="278" y1="110" x2="255" y2="110" />
+      </g>
+    </g>
+
+    <!-- 4. White Mitten Paws resting OVER the top card border (y = 196) -->
+    <g class="neko-paw-l" data-neko-paw-l>
+      <ellipse
+        cx="180"
+        cy="197"
+        rx="14"
+        ry="11"
+        fill="#ffffff"
+        stroke="#0b0b10"
+        stroke-width="2.4"
+      />
+      <line x1="175" y1="199" x2="175" y2="206" stroke="#0b0b10" stroke-width="2" stroke-linecap="round" />
+      <line x1="185" y1="199" x2="185" y2="206" stroke="#0b0b10" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    <g class="neko-paw-r" data-neko-paw-r>
+      <ellipse
+        cx="230"
+        cy="197"
+        rx="14"
+        ry="11"
+        fill="#ffffff"
+        stroke="#0b0b10"
+        stroke-width="2.4"
+      />
+      <line x1="225" y1="199" x2="225" y2="206" stroke="#0b0b10" stroke-width="2" stroke-linecap="round" />
+      <line x1="235" y1="199" x2="235" y2="206" stroke="#0b0b10" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    <!-- 5. Manga Speech / Reaction Bubble (pops on click or PFP sync) -->
+    <g class="neko-speech" data-neko-speech style="opacity: 0">
+      <path
+        d="M 14 16 H 134 V 52 H 104 L 116 68 L 86 52 H 14 Z"
+        fill="#ffffff"
+        stroke="#0b0b10"
+        stroke-width="3"
+        stroke-linejoin="round"
+      />
+      <rect x="17" y="19" width="114" height="5" fill="#ff4d8d" />
+      <text
+        data-neko-speech-text
+        x="74"
+        y="42"
+        text-anchor="middle"
+        fill="#0b0b10"
+        font-family="JetBrains Mono, monospace"
+        font-weight="800"
+        font-size="13.5"
+      >NYAA~ ✦</text>
+    </g>
+  </svg>
+</button>

@@ -1,0 +1,307 @@
+---
+import type { ProjectItem } from "../types/portfolio";
+
+type Props = {
+  projects?: ProjectItem[];
+};
+
+const { projects = [] } = Astro.props;
+const toHost = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+const toMobileImg = (src: string) => src.replace(/\.webp$/, "-m.webp");
+const totalLabel = String(projects.length).padStart(2, "0");
+---
+
+<div class="project-stage" data-project-stage>
+  <div class="project-gate" data-project-gate>
+    <div class="project-gate__shell">
+      <header class="project-gate__head">
+        <div class="gate-head__left">
+          <span class="gate-cat" aria-hidden="true">
+            {projects.map((project, index) => (
+              <span
+                class:list={["gate-cat__label", index === 0 && "is-active"]}
+                data-gate-category
+              >
+                {project.category}
+              </span>
+            ))}
+          </span>
+          <span class="gate-stage-title" aria-hidden="true">PROJECTS</span>
+        </div>
+
+        <div class="gate-head__counter">
+          <div class="gate-counter__numbers" aria-hidden="true">
+            <span class="gate-index">
+              {projects.map((project, index) => (
+                <span
+                  class:list={["gate-index__num", index === 0 && "is-active"]}
+                  data-gate-index
+                >
+                  {project.id}
+                </span>
+              ))}
+            </span>
+            <span class="gate-counter__sep">/</span>
+            <span class="gate-counter__total">{totalLabel}</span>
+          </div>
+
+          {projects.length > 1 && (
+            <div class="gate-progress-segments" role="group" aria-label="Pilih project">
+              {projects.map((project, index) => (
+                <button
+                  type="button"
+                  class:list={["gate-segment", index === 0 && "is-active"]}
+                  data-gate-segment={index}
+                  aria-label={`Lihat project ${project.id}: ${project.title}`}
+                  aria-pressed={index === 0 ? "true" : "false"}
+                  aria-current={index === 0 ? "step" : undefined}
+                  title={`${project.id} · ${project.title}`}
+                >
+                  <span class="gate-segment__bar" aria-hidden="true"></span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </header>
+
+      <div class="project-gate__card">
+        <div class="project-gate__body">
+          <div class="project-gate__copy">
+            {projects.map((project, index) => {
+              const [titleLead, ...titleWords] = project.title.split(" ");
+              const titleAccent = titleWords.join(" ");
+
+              return (
+                <article
+                  class:list={["gate-panel", index === 0 && "is-active"]}
+                  data-gate-panel
+                  data-index={index}
+                  aria-labelledby={`gate-title-${project.id}`}
+                >
+                  <h3 class="gate-panel__title" id={`gate-title-${project.id}`}>
+                    <span class="gate-line">
+                      <span data-gate-line>{titleLead}</span>
+                    </span>
+                    {titleAccent && (
+                      <span class="gate-line">
+                        <span class="gate-line__accent" data-gate-line>{titleAccent}</span>
+                      </span>
+                    )}
+                  </h3>
+
+                  <p class="gate-panel__desc" data-gate-copy>{project.description}</p>
+
+                  <ul class="project-tags" aria-label="Teknologi yang dipakai">
+                    {project.tags.map((tag) => <li>{tag}</li>)}
+                  </ul>
+
+                  <div class="project-chapter__actions" data-gate-copy>
+                    <a
+                      class="project-cta hud-cut"
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-magnetic
+                    >
+                      <span>Buka Project</span>
+                      <em aria-hidden="true">↗</em>
+                    </a>
+                    <a class="project-host" href={project.url} target="_blank" rel="noopener noreferrer">
+                      {toHost(project.url)}
+                    </a>
+                  </div>
+
+                  {project.specs && project.specs.length > 0 && (
+                    <div class="project-chapter__specs gate-panel__specs-mobile">
+                      {project.specs.map((spec) => (
+                        <div class="project-spec">
+                          <span class="project-spec__value">
+                            {spec.value}
+                            {spec.unit && <small>{spec.unit}</small>}
+                          </span>
+                          <span class="project-spec__label">{spec.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+
+          <div class="project-gate__media">
+            <div class="project-gate__frame" data-gate-frame>
+              <span class="gate-frame__plate" aria-hidden="true"></span>
+
+              <div class="project-gate__tilt" data-gate-tilt>
+                <div class="project-gate__screens" data-gate-screens>
+                  {projects.map((project, index) => (
+                    <a
+                      class:list={["gate-screen", index === 0 && "is-active"]}
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-gate-screen
+                      data-index={index}
+                      data-url={project.url}
+                      data-host={toHost(project.url)}
+                      aria-label={`Buka ${project.title} di ${toHost(project.url)}`}
+                    >
+                      {project.image && (
+                        <picture style="display: contents;">
+                          <source media="(max-width: 860px)" srcset={toMobileImg(project.image)} type="image/webp" />
+                          <img
+                            src={project.image}
+                            alt={`Tampilan antarmuka ${project.title}`}
+                            width="1280"
+                            height="867"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </picture>
+                      )}
+                      <span class="gate-screen__sheen" data-gate-sheen aria-hidden="true"></span>
+                    </a>
+                  ))}
+                </div>
+
+                <span class="gate-shutter gate-shutter--top" data-gate-shutter aria-hidden="true"></span>
+                <span class="gate-shutter gate-shutter--bottom" data-gate-shutter aria-hidden="true"></span>
+              </div>
+
+              <span class="gate-mark gate-mark--tl" aria-hidden="true"></span>
+              <span class="gate-mark gate-mark--tr" aria-hidden="true"></span>
+              <span class="gate-mark gate-mark--bl" aria-hidden="true"></span>
+              <span class="gate-mark gate-mark--br" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gate-card__footer">
+          {projects.map((project, index) => (
+            <div
+              class:list={["gate-specs-row", index === 0 && "is-active"]}
+              data-gate-specs-row
+              data-index={index}
+              aria-hidden={index === 0 ? "false" : "true"}
+            >
+              {project.specs?.map((spec) => (
+                <div class="project-spec">
+                  <span class="project-spec__value">
+                    {spec.value}
+                    {spec.unit && <small>{spec.unit}</small>}
+                  </span>
+                  <span class="project-spec__label">{spec.label}</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-stage__chapters">
+    {projects.map((project, index) => {
+      const host = toHost(project.url);
+      const [titleLead, ...titleWords] = project.title.split(" ");
+      const titleAccent = titleWords.join(" ");
+
+      return (
+        <article
+          class="project-chapter"
+          data-project-chapter
+          data-index={index}
+          aria-labelledby={`project-title-${project.id}`}
+        >
+          <div class="project-chapter__copy">
+            <div class="project-chapter__meta">
+              <span class="project-chapter__index">{project.id}</span>
+              <span class="project-chapter__category">{project.category}</span>
+            </div>
+
+            <h3 class="project-chapter__title" id={`project-title-${project.id}`}>
+              <span class="project-chapter__line">
+                <span data-title-line>{titleLead}</span>
+              </span>
+              {titleAccent && (
+                <span class="project-chapter__line">
+                  <span class="project-chapter__title-accent" data-title-line>{titleAccent}</span>
+                </span>
+              )}
+            </h3>
+
+            <p class="project-chapter__desc" data-chapter-copy>{project.description}</p>
+
+            <ul class="project-tags" aria-label="Teknologi yang dipakai">
+              {project.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+
+            <div class="project-chapter__actions" data-chapter-copy>
+              <a
+                class="project-cta hud-cut"
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic
+              >
+                <span>Buka Project</span>
+                <em aria-hidden="true">↗</em>
+              </a>
+              <a class="project-host" href={project.url} target="_blank" rel="noopener noreferrer">
+                {host}
+              </a>
+            </div>
+          </div>
+
+          <a
+            class="project-chapter__preview"
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-chapter-preview
+            aria-label={`Buka ${project.title} di ${host}`}
+          >
+            <div class="project-chapter__preview-frame">
+              <span class="project-chapter__preview-plate" aria-hidden="true"></span>
+              <figure>
+                {project.image && (
+                  <picture style="display: contents;">
+                    <source media="(max-width: 860px)" srcset={toMobileImg(project.image)} type="image/webp" />
+                    <img
+                      src={project.image}
+                      alt={`Tampilan antarmuka ${project.title}`}
+                      width="1280"
+                      height="867"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                )}
+              </figure>
+            </div>
+            <span class="project-chapter__preview-link">
+              Buka {host}
+              <em aria-hidden="true">↗</em>
+            </span>
+          </a>
+
+          {project.specs && project.specs.length > 0 && (
+            <div class="project-chapter__specs">
+              {project.specs.map((spec) => (
+                <div class="project-spec">
+                  <span class="project-spec__value">
+                    {spec.value}
+                    {spec.unit && <small>{spec.unit}</small>}
+                  </span>
+                  <span class="project-spec__label">{spec.label}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </article>
+      );
+    })}
+  </div>
+</div>

@@ -1,0 +1,193 @@
+---
+import CustomCursor from "../components/CustomCursor.astro";
+import GrainOverlay from "../components/GrainOverlay.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const expiryOptions = [
+  { label: "Permanen", value: "never", active: true },
+  { label: "3h", value: "3d" },
+  { label: "1j", value: "1h" },
+  { label: "30m", value: "30m" },
+  { label: "1m", value: "1m" },
+];
+---
+
+<BaseLayout
+  title="lntrl cloud · upload.lntrl.dev"
+  description="Fast zero-login cloud file drop & instant link sharing on upload.lntrl.dev."
+  canonical="https://upload.lntrl.dev/"
+  showBootLoader={false}
+>
+  <CustomCursor />
+  <GrainOverlay />
+
+  <div class="studio-page">
+    <div class="studio-ambient" aria-hidden="true"></div>
+
+    <!-- Minimalist Top Navigation -->
+    <header class="studio-nav" data-upload-anim>
+      <a href="/" class="studio-brand" data-magnetic>
+        <span class="studio-brand__word">lntrl<b class="studio-brand__dot">.</b></span>
+        <span class="studio-brand__tag">cloud</span>
+      </a>
+
+      <div class="studio-nav__right">
+        <div class="studio-usage" aria-label="Cloud status">
+          <span class="studio-usage__dot" data-stat-status></span>
+          <span data-stat-summary>0 file · 0 B</span>
+        </div>
+        <a href="https://lntrl.dev" class="studio-back" data-magnetic>
+          lntrl.dev ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- Centered Drop Studio -->
+    <main id="main-content" class="studio-main">
+      <section class="studio-card" data-upload-stage data-upload-anim>
+        <div class="studio-dropzone" data-dropzone>
+          <!-- Animated Layered Folder Icon -->
+          <div class="studio-folder" aria-hidden="true">
+            <svg viewBox="0 0 72 60" width="64" height="54" fill="none">
+              <path
+                class="studio-folder__back"
+                d="M6 13C6 9.68629 8.68629 7 12 7H27L33 13H60C63.3137 13 66 15.6863 66 19V47C66 50.3137 63.3137 53 60 53H12C8.68629 53 6 50.3137 6 47V13Z"
+                fill="#171722"
+                stroke="rgba(255,255,255,0.16)"
+                stroke-width="1.5"
+              />
+              <g class="studio-folder__sheet">
+                <rect x="19" y="13" width="34" height="26" rx="4" fill="#ffffff" />
+                <path
+                  d="M36 29V19M36 19L31.5 23.5M36 19L40.5 23.5"
+                  stroke="#09090d"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </g>
+              <path
+                class="studio-folder__front"
+                d="M6 24C6 21.2386 8.23858 19 11 19H61C63.7614 19 66 21.2386 66 24L63.4 48.4C63.12 51.02 60.91 53 58.28 53H13.72C11.09 53 8.88 51.02 8.6 48.4L6 24Z"
+                fill="#ff4d8d"
+              />
+            </svg>
+          </div>
+
+          <h1 class="studio-dropzone__title">Drop files to upload</h1>
+          <p class="studio-dropzone__sub">
+            Seret file ke sini, pilih dari galeri atau file, atau tempel langsung (<kbd>Ctrl+V</kbd>) hingga 300 MB
+          </p>
+
+          <div class="studio-picker" data-picker>
+            <button
+              type="button"
+              class="studio-pick-btn"
+              data-browse-btn
+              data-magnetic
+              aria-expanded="false"
+              aria-controls="studio-source-menu"
+            >
+              Pilih File
+              <svg
+                class="studio-pick-btn__chevron"
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+
+            <div
+              class="studio-source-menu"
+              id="studio-source-menu"
+              data-source-menu
+              role="group"
+              aria-label="Pilih sumber file"
+              hidden
+            >
+              <button type="button" class="studio-source" data-pick-source="gallery">
+                <span class="studio-source__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                    <circle cx="8.5" cy="9" r="1.4" />
+                    <path d="m21 15-4.5-4.5L7 20" />
+                  </svg>
+                </span>
+                <span class="studio-source__text">
+                  <strong>Galeri</strong>
+                  <small>Foto & video</small>
+                </span>
+              </button>
+
+              <button type="button" class="studio-source" data-pick-source="files">
+                <span class="studio-source__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7Z" />
+                    <path d="M14 2v5h5" />
+                  </svg>
+                </span>
+                <span class="studio-source__text">
+                  <strong>File</strong>
+                  <small>Semua jenis</small>
+                </span>
+              </button>
+            </div>
+
+            <input type="file" multiple hidden data-file-input />
+            <input type="file" accept="image/*,video/*" multiple hidden data-gallery-input />
+          </div>
+        </div>
+
+        <!-- Active Upload Queue -->
+        <div class="studio-queue" data-upload-queue aria-live="polite"></div>
+
+        <!-- Integrated Card Footer: Segmented Expiry Control -->
+        <div class="studio-card__footer">
+          <span class="studio-expiry-label">Masa aktif</span>
+          <div class="studio-segmented" role="group" aria-label="Masa aktif file">
+            {expiryOptions.map((opt) => (
+              <button
+                type="button"
+                class={`studio-seg-btn ${opt.active ? "is-active" : ""}`}
+                data-expiry-val={opt.value}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Uploads List -->
+      <section class="studio-vault" data-vault-section data-upload-anim>
+        <div class="studio-vault__head" data-vault-head style="display:none">
+          <h2>Riwayat Upload</h2>
+          <button type="button" class="studio-clear-btn" data-vault-clear>
+            Hapus semua
+          </button>
+        </div>
+
+        <div class="studio-list" data-vault-grid></div>
+      </section>
+
+      <!-- Subtle CLI One-Liner -->
+      <div class="studio-cli" data-upload-anim>
+        <code data-cli-code>curl -F "file=@file.png" https://upload.lntrl.dev/api/upload</code>
+        <button type="button" class="studio-cli__copy" data-cli-copy>Salin</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    import { initUploadPage } from "../scripts/upload";
+    initUploadPage();
+  </script>
+</BaseLayout>

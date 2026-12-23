@@ -1,0 +1,52 @@
+/* Self-hosted Latin WOFF2 fonts (no external blocking stylesheet) */
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/anton-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+}
+
+:root {
+  --color-black: #000000;
+  --color-pink: #ff007a;
+  --color-black-soft: #0a0a0a;
+  --color-neon: #FF4D8D;
+  --color-neon-dark: #D1196A;
+  --color-text: #ffffff;
+  --color-text-muted: #a1a1aa;
+  --color-border: #ffffff;
+  --color-surface: #000000;
+  --font-display: "Anton", sans-serif;
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --content-width: min(1400px, calc(100vw - 2rem));
+  --section-space: clamp(4rem, 10vw, 8rem);
+  --ease-brutal: cubic-bezier(0.77, 0, 0.175, 1);
+  --hero-grid-color: rgba(255, 255, 255, 0.1);
+}

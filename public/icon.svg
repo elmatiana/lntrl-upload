@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="lntrl">
+  <title>lntrl</title>
+  <rect width="256" height="256" rx="56" fill="#0b0b0e" />
+  <g fill="#ffffff">
+    <!-- Minimalist typographic "l" -->
+    <path d="M 62 58 L 88 50 V 192 H 62 Z" />
+    <!-- Minimalist typographic "n" -->
+    <path
+      d="M 108 94 H 132 V 110 C 139 97 152 90 168 90 C 192 90 206 106 206 132 V 192 H 180 V 136 C 180 120 171 112 158 112 C 143 112 134 122 134 139 V 192 H 108 Z"
+    />
+  </g>
+  <!-- Signature neon pink period "." -->
+  <circle cx="224" cy="179" r="13" fill="#ff4d8d" />
+</svg>

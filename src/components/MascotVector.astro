@@ -1,0 +1,359 @@
+<!--
+  MascotVector.astro
+  Pure SVG + CSS Vector recreation of the Aemeath chibi mascot with independent animated rig groups:
+  - Celestial Halo & Star (.mv-halo, .mv-halo-star)
+  - Energy Wing (.mv-wing)
+  - Pink Hair, Ponytail & Bouncing Ahoge (.mv-ponytail, .mv-hair, .mv-ahoge)
+  - Blinking Amber Star Eyes & Blushing Face (.mv-eyes, .mv-eye-sparkle, .mv-mouth)
+  - Outfit, Ribbon Choker & Glowing Blue Heart (.mv-body, .mv-heart-gem)
+  - Arm Launching Paper Plane & "wuussh~" Text (.mv-plane-group, .mv-wuussh)
+-->
+<div class="mascot-vector-wrap" id="pt-mascot">
+  <svg
+    class="mascot-vector-svg"
+    viewBox="0 0 420 420"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="Aemeath Chibi Vector Mascot"
+  >
+    <defs>
+      <linearGradient id="mv-hair-grad" x1="120" y1="80" x2="260" y2="340" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#ffc2d9" />
+        <stop offset="55%" stop-color="#ff9ec4" />
+        <stop offset="100%" stop-color="#e06c99" />
+      </linearGradient>
+
+      <linearGradient id="mv-eye-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4a151b" />
+        <stop offset="45%" stop-color="#b85d19" />
+        <stop offset="100%" stop-color="#ffcf5c" />
+      </linearGradient>
+
+      <linearGradient id="mv-heart-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#7ce8ff" />
+        <stop offset="50%" stop-color="#b8a4ff" />
+        <stop offset="100%" stop-color="#ff69b4" />
+      </linearGradient>
+    </defs>
+
+    <!-- 1. CELESTIAL HALO RING & 4-POINT STAR -->
+    <g class="mv-halo">
+      <path
+        class="mv-halo-arc"
+        d="M 48 188 A 128 118 0 0 1 232 46"
+        stroke="#7ce8ff"
+        stroke-width="6"
+        stroke-linecap="round"
+        stroke-dasharray="280"
+      />
+      <path
+        d="M 55 182 A 120 110 0 0 1 224 54"
+        stroke="#ffffff"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      />
+      <!-- Zigzag lightning notch on left halo -->
+      <path
+        d="M 38 112 L 56 118 L 46 132 L 62 135"
+        stroke="#7ce8ff"
+        stroke-width="3.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <!-- 4-point red/pink star on halo -->
+      <g class="mv-halo-star" transform="translate(88, 60)">
+        <path
+          d="M 0 -18 Q 3 -3 18 0 Q 3 3 0 18 Q -3 3 -18 0 Q -3 -3 0 -18 Z"
+          fill="#ff4d8d"
+          stroke="#7ce8ff"
+          stroke-width="3"
+        />
+        <circle cx="-18" cy="14" r="3" fill="#ffffff" stroke="#7ce8ff" stroke-width="2" />
+        <circle cx="20" cy="-10" r="3.5" fill="#ffffff" stroke="#7ce8ff" stroke-width="2" />
+      </g>
+    </g>
+
+    <!-- 2. BACK PONYTAIL & SIDE HAIR LOCKS -->
+    <g class="mv-ponytail">
+      <!-- Deep rose back ponytail sweeping down-left -->
+      <path
+        d="M 118 92 C 52 110, 26 215, 22 365 L 98 375 C 102 285, 114 215, 138 145 Z"
+        fill="#b85d79"
+        stroke="#181216"
+        stroke-width="4.5"
+        stroke-linejoin="round"
+      />
+      <!-- Inner pink strand -->
+      <path
+        d="M 118 235 C 110 295, 112 345, 118 380 L 146 378 C 142 330, 140 280, 142 235 Z"
+        fill="#d97596"
+        stroke="#181216"
+        stroke-width="4"
+        stroke-linejoin="round"
+      />
+      <!-- Right side long hair strand -->
+      <path
+        d="M 255 215 C 268 275, 286 330, 304 375 L 325 365 C 310 315, 292 260, 278 205 Z"
+        fill="#d97596"
+        stroke="#181216"
+        stroke-width="4"
+        stroke-linejoin="round"
+      />
+    </g>
+
+    <!-- 3. TORSO, CHOKER RIBBON & OUTFIT -->
+    <g class="mv-body">
+      <!-- Shoulders & chest skin -->
+      <path
+        d="M 148 268 C 150 285, 140 312, 136 378 L 288 378 C 284 318, 264 282, 232 272 L 210 252 L 178 252 Z"
+        fill="#fff2f5"
+        stroke="#181216"
+        stroke-width="4.5"
+        stroke-linejoin="round"
+      />
+      <!-- White & gold collar -->
+      <path
+        d="M 168 258 L 195 284 L 224 258 L 236 276 L 196 300 L 158 276 Z"
+        fill="#ffffff"
+        stroke="#181216"
+        stroke-width="3.5"
+        stroke-linejoin="round"
+      />
+      <!-- Black ribbon bow at neck -->
+      <path
+        d="M 172 252 L 195 264 L 176 278 Z M 218 252 L 195 264 L 214 278 Z"
+        fill="#242028"
+        stroke="#181216"
+        stroke-width="3.5"
+        stroke-linejoin="round"
+      />
+      <polygon
+        points="195,256 202,265 195,274 188,265"
+        fill="#ffe49e"
+        stroke="#181216"
+        stroke-width="2.5"
+      />
+      <!-- Glowing Blue/Pink Heart Emblem on Chest -->
+      <path
+        class="mv-heart-gem"
+        d="M 212 296 C 204 286, 188 292, 194 306 C 198 315, 214 320, 222 322 C 226 312, 232 298, 224 290 C 218 286, 214 292, 212 296 Z"
+        fill="url(#mv-heart-grad)"
+        stroke="#52b8ff"
+        stroke-width="3"
+      />
+      <!-- Bodice top with dark trim & purple/pink bow -->
+      <path
+        d="M 176 378 C 172 342, 184 318, 206 324 C 218 328, 224 342, 226 350 C 232 332, 248 312, 266 322 C 280 330, 282 356, 278 378 Z"
+        fill="#ffffff"
+        stroke="#181216"
+        stroke-width="4.5"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M 178 345 C 184 324, 204 322, 224 348 C 236 320, 256 316, 272 336"
+        stroke="#242028"
+        stroke-width="6"
+        stroke-linecap="round"
+      />
+      <!-- Small center heart & ribbon on bodice -->
+      <path
+        d="M 218 358 L 204 376 L 222 372 L 228 358 L 246 374 L 236 354 Z"
+        fill="#6b599e"
+        stroke="#181216"
+        stroke-width="2.5"
+      />
+      <circle cx="226" cy="356" r="6" fill="#ff69b4" stroke="#181216" stroke-width="2.5" />
+    </g>
+
+    <!-- 4. HEAD, FACE, BLINKING STAR EYES & HAIR -->
+    <g class="mv-head">
+      <!-- Back/Main Hair Dome -->
+      <path
+        d="M 80 185 C 68 105, 135 58, 212 68 C 278 76, 326 135, 315 215 C 306 250, 288 265, 272 268 L 105 268 C 84 252, 72 225, 80 185 Z"
+        fill="url(#mv-hair-grad)"
+        stroke="#181216"
+        stroke-width="4.5"
+        stroke-linejoin="round"
+      />
+
+      <!-- Face contour -->
+      <path
+        d="M 118 175 C 115 225, 142 262, 196 262 C 248 262, 276 225, 270 168 C 265 125, 232 108, 192 110 C 148 112, 120 135, 118 175 Z"
+        fill="#fff1f4"
+        stroke="#181216"
+        stroke-width="4.5"
+        stroke-linejoin="round"
+      />
+
+      <!-- Soft Pink Cheek Blushes -->
+      <ellipse cx="145" cy="224" rx="22" ry="12" fill="#ff9eb5" opacity="0.45" />
+      <ellipse cx="252" cy="212" rx="20" ry="11" fill="#ff9eb5" opacity="0.45" />
+
+      <!-- Expressive Eyebrows -->
+      <path d="M 122 174 C 135 162, 155 162, 168 168" stroke="#8c4a5e" stroke-width="7" stroke-linecap="round" />
+      <path d="M 218 160 C 232 150, 252 150, 265 158" stroke="#632635" stroke-width="7" stroke-linecap="round" />
+
+      <!-- EYES GROUP (Blinks via scaleY transform) -->
+      <g class="mv-eyes">
+        <!-- Left Eye -->
+        <g transform="translate(152, 200)">
+          <ellipse cx="0" cy="0" rx="24" ry="26" fill="url(#mv-eye-grad)" stroke="#181216" stroke-width="4" />
+          <path d="M -25 -12 Q 0 -28 25 -10" stroke="#181216" stroke-width="6.5" stroke-linecap="round" />
+          <!-- 4-point glowing star pupil -->
+          <path
+            class="mv-eye-sparkle"
+            d="M 0 -15 Q 3 -3 15 0 Q 3 3 0 15 Q -3 3 -15 0 Q -3 -3 0 -15 Z"
+            fill="#fff8d6"
+          />
+          <circle cx="-12" cy="-10" r="6" fill="#ffffff" />
+          <circle cx="10" cy="12" r="3.5" fill="#ffffff" />
+        </g>
+
+        <!-- Right Eye -->
+        <g transform="translate(238, 188)">
+          <ellipse cx="0" cy="0" rx="22" ry="24" fill="url(#mv-eye-grad)" stroke="#181216" stroke-width="4" />
+          <path d="M -23 -10 Q 0 -26 23 -8" stroke="#181216" stroke-width="6.5" stroke-linecap="round" />
+          <!-- 4-point glowing star pupil -->
+          <path
+            class="mv-eye-sparkle"
+            d="M 0 -14 Q 3 -3 14 0 Q 3 3 0 14 Q -3 3 -14 0 Q -3 -3 0 -14 Z"
+            fill="#fff8d6"
+          />
+          <circle cx="-10" cy="-9" r="5.5" fill="#ffffff" />
+          <circle cx="9" cy="10" r="3" fill="#ffffff" />
+        </g>
+      </g>
+
+      <!-- Cute surprised "o" mouth -->
+      <ellipse
+        class="mv-mouth"
+        cx="202"
+        cy="220"
+        rx="7.5"
+        ry="10.5"
+        transform="rotate(12 202 220)"
+        fill="#e86f78"
+        stroke="#181216"
+        stroke-width="3.5"
+      />
+
+      <!-- Front Bangs & Hair Fringes -->
+      <path
+        d="M 92 155 C 88 205, 72 245, 58 268 C 78 268, 95 258, 104 242 C 102 256, 100 268, 100 275 C 118 265, 130 242, 132 215 C 134 185, 138 158, 146 140 C 148 168, 162 192, 178 198 C 176 175, 182 155, 192 142 C 194 170, 206 188, 220 192 C 222 172, 228 152, 232 135 C 242 155, 258 175, 278 182 C 282 155, 280 125, 265 102 C 232 72, 165 70, 122 98 C 102 112, 95 132, 92 155 Z"
+        fill="url(#mv-hair-grad)"
+        stroke="#181216"
+        stroke-width="4.2"
+        stroke-linejoin="round"
+      />
+
+      <!-- Cream/Yellow Hair Shine Spots -->
+      <circle cx="96" cy="136" r="13" fill="#fffbe6" opacity="0.92" />
+      <circle cx="110" cy="126" r="9" fill="#fffbe6" opacity="0.92" />
+      <circle cx="172" cy="118" r="14" fill="#fffbe6" opacity="0.92" />
+      <circle cx="195" cy="130" r="6" fill="#fffbe6" opacity="0.92" />
+
+      <!-- Bouncing Top Ahoge Cowlick -->
+      <g class="mv-ahoge">
+        <path
+          d="M 148 92 C 122 38, 168 32, 176 78 C 168 58, 145 64, 152 95 Z"
+          fill="#ff9ec4"
+          stroke="#181216"
+          stroke-width="4.2"
+          stroke-linejoin="round"
+        />
+      </g>
+
+      <!-- Glowing Cyan/White Energy Wing Clip on Right Hair -->
+      <g class="mv-wing">
+        <path
+          d="M 225 110 C 242 82, 228 45, 208 22 C 232 34, 248 58, 246 82 C 254 62, 245 36, 232 16 C 260 32, 272 68, 254 102 C 245 116, 232 120, 225 110 Z"
+          fill="#ffffff"
+          stroke="#68d8ff"
+          stroke-width="4"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M 228 96 L 236 102 M 234 93 L 230 105"
+          stroke="#ffd86b"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+      </g>
+    </g>
+
+    <!-- 5. FOREGROUND ARM & PAPER PLANE ("wuussh~") -->
+    <g class="mv-plane-group">
+      <!-- Right Sleeve & Hand Holding Paper Plane -->
+      <path
+        d="M 284 378 C 304 345, 318 300, 310 250 L 280 255 C 284 295, 276 335, 260 378 Z"
+        fill="#ffffff"
+        stroke="#181216"
+        stroke-width="4.5"
+        stroke-linejoin="round"
+      />
+      <circle cx="298" cy="242" r="18" fill="#dbe6f0" stroke="#181216" stroke-width="4" />
+
+      <!-- The Paper Plane (Pointing toward Mascot's face at bottom-left, ready to fly toward viewer/left) -->
+      <g class="mv-paper-plane">
+        <!-- Upper Left Wing (Bright White) -->
+        <polygon
+          points="240,260 322,150 356,192"
+          fill="#ffffff"
+          stroke="#181216"
+          stroke-width="4"
+          stroke-linejoin="round"
+        />
+        <!-- Far Right Wing Tip (Bright White) -->
+        <polygon
+          points="322,150 408,168 356,192"
+          fill="#ffffff"
+          stroke="#181216"
+          stroke-width="4"
+          stroke-linejoin="round"
+        />
+        <!-- Bottom/Right Fold Shadow (Grey-Blue) -->
+        <polygon
+          points="240,260 356,192 384,216"
+          fill="#cad8e6"
+          stroke="#181216"
+          stroke-width="4"
+          stroke-linejoin="round"
+        />
+        <!-- Blue motion wind arcs behind tail -->
+        <path
+          class="mv-wind-arc"
+          d="M 358 242 Q 378 238 384 218"
+          stroke="#52b8ff"
+          stroke-width="3.5"
+          stroke-linecap="round"
+        />
+        <path
+          class="mv-wind-arc"
+          d="M 368 252 Q 390 248 396 226"
+          stroke="#52b8ff"
+          stroke-width="3.5"
+          stroke-linecap="round"
+        />
+      </g>
+    </g>
+
+    <!-- 6. "wuussh~" EXPRESSIVE TEXT -->
+    <g class="mv-wuussh">
+      <text
+        x="272"
+        y="64"
+        transform="rotate(11 272 64)"
+        font-family="var(--font-sans)"
+        font-size="30"
+        font-weight="800"
+        fill="#ffffff"
+        stroke="#181216"
+        stroke-width="2"
+        letter-spacing="1"
+      >
+        wuussh~
+      </text>
+    </g>
+  </svg>
+</div>
