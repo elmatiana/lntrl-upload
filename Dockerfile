@@ -7,6 +7,7 @@ RUN npm run build
 
 FROM golang:1.23-alpine AS server
 WORKDIR /src
+COPY go.mod ./
 COPY cmd ./cmd
 RUN CGO_ENABLED=0 go build -o /out/lntrl-server ./cmd/lntrl-server
 
